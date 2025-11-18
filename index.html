@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheSteelDesigner.eu | Steel Structure Design • SAP2000/ETABS • Tekla Detailing</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="TheSteelDesigner.eu – European structural engineering practice led by Silviu Ionescu, PhD Civil Eng., specialised in steel structure design to Eurocodes, advanced structural analysis in SAP2000 & ETABS, steel connection design, Tekla Structures detailing and consultancy / second opinions on steel structure projects." />
+    <meta name="keywords"
+        content="steel design, Eurocode 3, Eurocode 8, SAP2000, ETABS, Tekla Structures, steel connections, structural engineer Europe, steel consultancy, second opinion" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title"
+        content="TheSteelDesigner.eu | Steel Structure Design • SAP2000/ETABS • Tekla Detailing" />
+    <meta property="og:description"
+        content="Steel structure design to Eurocodes, advanced structural analysis in SAP2000 & ETABS, steel connection design, Tekla Structures detailing and consultancy / second opinions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thesteeldesigner.eu/" />
+    <meta property="og:image" content="https://thesteeldesigner.eu/og-image.jpg" />
+
+    <!-- Bootstrap 5.3 + Font Awesome 6 + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d26;
+            --steel-blue: #4681b3;
+            --orange-accent: #ff6200;
+            --cyan: #2dd4bf;
+            --text: #f5f5f5;
+            --text-muted: #94a3b8;
+        }
+
+        /* Form container */
+        .quote-wrapper {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Inputs */
+        #contact input,
+        #contact select,
+        #contact textarea {
+            background: #0f1117;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text);
+            color: aliceblue;
+
+        }
+
+        #contact input:focus,
+        #contact select:focus,
+        #contact textarea:focus {
+            border-color: var(--orange-accent);
+            box-shadow: 0 0 0 0.25rem rgba(255, 98, 0, 0.25);
+        }
+
+        /* Placeholder */
+        #contact ::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Button gradient */
+        .submit-btn {
+            background: var(--orange-accent);
+            border: none;
+            color: aliceblue;
+        }
+
+        /* Grid background same as Key Focus section */
+        #quote.grid-bg {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .aliceblue {
+            color: aliceblue !important;
+        }
+
+        .nav-item a{
+            cursor: pointer;
+        }
+
+        .nav-item a:hover{
+            cursor: pointer;
+            color: var(--orange-accent) !important;
+        }
+
+        body {
+            font-family: 'Satoshi', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            background-image:
+                linear-gradient(rgba(15, 17, 23, 0.97) 0%, rgba(15, 17, 23, 0.97) 100%),
+                url('https://images.unsplash.com/photo-1581093458791-9ea9a6c4e8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            line-height: 1.6;
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .navbar {
+            background: rgba(15, 17, 23, 0.95) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(70, 129, 179, 0.2);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .accent {
+            color: var(--orange-accent);
+        }
+
+        .cyan {
+            color: var(--cyan);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 90px;
+            height: 7px;
+            background: var(--orange-accent);
+            border-radius: 4px;
+        }
+
+        .card-service,
+        .card-project {
+            background: var(--surface);
+            border: 1px solid rgba(70, 129, 179, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .card-service:hover,
+        .card-project:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: var(--cyan);
+        }
+
+        .card-project:hover img {
+            transform: scale(1.06);
+        }
+
+        .badge-custom {
+            background: rgba(45, 212, 191, 0.15);
+            color: var(--cyan);
+            border: 1px solid rgba(45, 212, 191, 0.3);
+        }
+
+        footer {
+            background: #0a0c10;
+            border-top: 1px solid rgba(70, 129, 179, 0.2);
+        }
+
+        .fab-flaoting {
+            position: fixed;
+            right: 20px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .fab-flaoting:hover {
+            transform: scale(1.1);
+        }
+
+        .fab-whatsapp {
+            bottom: 25px;
+            background: #25d366;
+        }
+
+        .fab-email {
+            bottom: 95px;
+            background: #3b82f6;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .fab {
+                width: 52px;
+                height: 52px;
+                right: 15px;
+            }
+
+            .fab-whatsapp {
+                bottom: 20px;
+            }
+
+            .fab-email {
+                bottom: 80px;
+            }
+        }
+
+        .belt-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1.5rem;
+            gap: 1rem;
+
+            @media (max-width: 768px) {
+                flex-direction: column;
+                text-align: center;
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        .top-belt {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #E2E8F0;
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+
+
+
+        }
+
+        .social-cta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+
+
+
+
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.5rem;
+
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                color: #E2E8F0;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(4px);
+
+                &:hover {
+                    background: var(--gold);
+                    color: var(--navy);
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+                }
+
+                i {
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .cta-btn {
+            background: var(--light-blue);
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+
+            &:hover {
+                background: #3AA8D3;
+                transform: translateY(-1px);
+            }
+
+            i {
+                margin-right: 0.35rem;
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+
+            .info-item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: #CBD5E1;
+                text-decoration: none;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: var(--gold);
+                }
+
+                i {
+                    color: var(--light-blue);
+                    font-size: 1rem;
+                }
+
+                span {
+                    font-weight: 500;
+                }
+            }
+        }
+
+        .top-belt {
+            background: #002b5b;
+            /* Deep blue */
+            color: #fff;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .belt-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .contact-info,
+        .social-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .info-item {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity .2s;
+        }
+
+        .info-item:hover {
+            opacity: 0.7;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 15px;
+            margin-right: 10px;
+            transition: opacity .2s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+
+        .cta-btn {
+            background: #00aaff;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background .2s, opacity .2s;
+        }
+
+        .cta-btn:hover {
+            background: #0088cc;
+        }
+
+        .main-navbar {
+            background: var(--white);
+            border-bottom: 3px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 998;
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+
+<body class="grid-bg">
+
+    <!-- Floating Buttons -->
+    <!-- <a href="https://wa.me/40722345678" class="fab fab-whatsapp aliceblue" target="_blank" aria-label="WhatsApp">
+        <i class="fab fab-flaoting fa-whatsapp fa-2x"></i>
+    </a>
+    <a href="mailto:contact@thesteeldesigner.eu" class="fab fab-email aliceblue" aria-label="Email">
+        <i class="fas fa-envelope fa-2x"></i>
+    </a> -->
+
+    <!-- Navbar -->
+    <!-- TOP BELT -->
+    <div class="top-belt">
+        <div class="belt-container">
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <a href="tel:2155550198" class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>(215) 555-0198</span>
+                </a>
+
+                <a href="mailto:contact@thesteeldesigner.eu" class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>contact@thesteeldesigner.eu</span>
+                </a>
+            </div>
+
+            <!-- Social + CTA -->
+            <div class="social-cta">
+
+                <div class="social-links">
+                    <a href="https://facebook.com/thesteeldesigner" target="_blank" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://linkedin.com/company/thesteeldesigner" target="_blank" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com/thesteeldesigner" target="_blank" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+
+                <a href="#" class="cta-btn" onclick="openChat()">
+                    <i class="fa-solid fa-comments"></i> Secure Chat
+                </a>
+
+                <a href="tel:2155550198" class="cta-btn">
+                    <i class="fa-solid fa-phone-volume"></i> Call Now
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 aliceblue" href="#">
+                <span class="accent">TheSteel</span>Designer.eu
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars aliceblue"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link aliceblue" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link aliceblue" href="#process">Process</a></li>
+                    <li class="nav-item"><a class="nav-link aliceblue" href="#projects">Projects</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link aliceblue" href="#about">Portfolio</a></li> -->
+                    <li class="nav-item"><a class="nav-link aliceblue" href="#about">About</a></li>
+                    <li class="nav-item"><a
+                            class="nav-link btn accent border border-light btn-outline-warning ms-3 px-4"
+                            href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero text-center">
+        <div class="container">
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-11 mt-5">
+                    <h1 class="mb-4">
+                        Steel Structure Design<br>
+                        <span class="cyan">SAP2000 • ETABS • Tekla</span>
+                    </h1>
+                    <p class="lead fs-3 mb-3 opacity-90">
+                        Eurocode-compliant design • Advanced analysis • Connection design • Full Tekla detailing<br>
+                        Independent consultancy & second opinions across Europe
+                    </p>
+                    <small class="aliceblue mb-5">
+                        We support your internal team with specialised steel design, global analysis and Tekla
+                        documentation, offer consultancy for calculations and detailing on any steel structure project,
+                        and provide independent second opinions before fabrication.
+                    </small>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-5">
+                        <a href="#contact" class="btn btn-lg btn-warning text-dark fw-bold px-5">
+                            <i class="fas fa-paper-plane me-2"></i> Request a Quote
+                        </a>
+                        <a href="https://www.linkedin.com/in/silviu-ionescu-phd" target="_blank"
+                            class="btn btn-lg btn-outline-light px-5">
+                            <i class="fab fa-linkedin me-2"></i> LinkedIn Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <section id="services" class="mt-5">
+                    <div class="col-lg-11  text-start">
+                        <h2 class="section-title text-start mb-3">Key focus</h2>
+                        <p class="aliceblue">Steel structures + SAP2000/ETABS + Tekla, with design, detailing and
+                            consultancy – not just
+                            drafting.
+                        </p>
+                        <div class="row g-4 mt-4">
+                            <div class="col-md-3">
+                                <div class="text-center p-4">
+                                    <i class="fas fa-book-open fa-4x accent mb-4"></i>
+                                    <h3>Design codes</h3>
+                                    <p>EN 1993, EN 1998, EN 1991</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-4">
+                                    <i class="fas fa-laptop-code fa-4x accent mb-4"></i>
+                                    <h3>Software</h3>
+                                    <p>SAP2000 · ETABS · Tekla Structures</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-4">
+                                    <i class="fas fa-building fa-4x accent mb-4"></i>
+                                    <h3>Typical projects</h3>
+                                    <p>Steel structures: halls, platforms, stairs</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-4">
+                                    <i class="fas fa-headset fa-4x accent mb-4"></i>
+                                    <h3>Services</h3>
+                                    <p>Design, detailing, consultancy, 2nd opinion</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="aliceblue">Design, analysis, detailing and consultancy are coordinated by Silviu
+                            Ionescu, PhD Civil
+                            Eng., so that the Tekla model and drawings always match the structural intent.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title text-center mb-3">Services</h2>
+            <p class="aliceblue ">Steel Design, SAP2000/ETABS Analysis, Connections, Tekla Detailing & Consultancy
+            </p>
+            <small class="text-muted aliceblue mb-5">
+                TheSteelDesigner.eu covers the full chain from global structural analysis and Eurocode
+                design to fabrication-ready Tekla documentation. In addition, we offer consultancy for
+                calculations and detailing on existing steel structure projects and independent second
+                opinions, so we can cover most typical needs in the market – from early concept to
+                pre-fabrication checks.
+            </small>
+
+            <div class="row g-5 mt-3">
+                <div class="col-lg-4">
+                    <div class="card-service rounded-4 h-100 p-4 text-center">
+                        <i class="fas fa-calculator fa-4x cyan mb-4"></i>
+                        <h3>Steel Design & Global Analysis</h3>
+                        <span class="badge-custom d-inline-block mb-3">Eurocode 3 & 8 • SAP2000 • ETABS</span>
+                        <p class="text-muted  aliceblue">Conceptual and detailed design of steel structures to
+                            Eurocodes, with global analysis carried out in SAP2000 or ETABS depending on project size
+                            and complexity.
+                        </p>
+                        <ul class="list-unstyled text-muted text-start small" style="font-size: 12px;">
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>EN 1993 (steel), EN 1991
+                                (actions), EN 1998 (seismic)</li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Steel structures: halls,
+                                platforms, mezzanines, canopies</li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>3D structural models in
+                                SAP2000 / ETABS with realistic load combinations</li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Global analysis,
+                                serviceability and stability checks</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card-service rounded-4 h-100 p-4 text-center">
+                        <i class="fas fa-link fa-4x cyan mb-4"></i>
+                        <h3>Connection Design & Review</h3>
+                        <span class="badge-custom d-inline-block mb-3">Second Opinions Included</span>
+                        <p class="text-muted  aliceblue">Moment joints, base plates, bracings, splices — full
+                            calculation reports
+                            and independent verification of existing designs.</p>
+                        <ul class="list-unstyled text-muted text-start small" style="font-size: 12px;">
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Beam-to-column and
+                                beam-to-beam connections</li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Bracings, splices, base
+                                plates and moment-resisting joints</li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Eurocode-based calculation
+                                notes suitable for internal QA/QC</li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Independent checks and
+                                optimisation of existing connection designs
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card-service rounded-4 h-100 p-4 text-center">
+                        <i class="fas fa-link fa-4x cyan mb-4"></i>
+                        <h3>Tekla Structures Detailing</h3>
+                        <span class="badge-custom d-inline-block mb-3 aliceblue">GA • Workshop Drawings • NC/BOM</span>
+                        <p class="text-muted aliceblue">Fabrication-ready 3D models perfectly aligned with analysis
+                            results.
+                            Review & optimisation of existing Tekla models.</p>
+
+                        <ul class="list-unstyled text-muted text-start small" style="font-size: 12px;">
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>3D models of frames,
+                                secondary steel, stairs, platforms
+                            </li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>GA drawings, assembly
+                                drawings, shop drawings</li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>BOM and NC files depending
+                                on your workshop workflow
+                            </li>
+                            <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Review, troubleshooting and
+                                optimisation of existing Tekla models
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process + About -->
+    <section id="process" class="py-5 bg-dark">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title mb-4">How Collaboration Works</h2>
+                    <p class="lead">TheSteelDesigner.eu acts as your external steel design, analysis, Tekla and
+                        consultancy partner. The practice supports in-house teams when workload is high or when deeper
+                        expertise is needed in Eurocodes, SAP2000/ETABS analysis and structural behaviour.</p>
+                    <p class="lead">We can join at almost any stage of a project – from early concept and global
+                        analysis to detailed Tekla modelling, consultancy on existing designs and second opinions before
+                        fabrication. The approach is simple: clear assumptions, clear calculations, clear deliverables —
+                        fully aligned with your standards and workflows.
+                    </p>
+                    <div class="row mt-5">
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="bg-black bg-opacity-50 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                                style="width:80px;height:80px;">
+                                <h3 class="mb-0 cyan">1</h3>
+                            </div>
+                            <strong>Brief & Documents</strong>
+                            <p class="aliceblue">
+                                You send architectural/structural drawings, project description, and any existing models
+                                or standards – including ongoing projects where you need extra support or a second
+                                opinion.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="bg-black bg-opacity-50 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                                style="width:80px;height:80px;">
+                                <h3 class="mb-0 cyan">2</h3>
+                            </div>
+                            <strong>Scope & Quote</strong>
+                            <p class="aliceblue">
+                                We define the scope (analysis in SAP2000/ETABS, design, connections, Tekla, consultancy,
+                                review), then estimate hours/fee and milestones. You approve before work starts.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="bg-black bg-opacity-50 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                                style="width:80px;height:80px;">
+                                <h3 class="mb-0-hold cyan">3</h3>
+                            </div>
+                            <strong>Delivery</strong>
+                            <p class="aliceblue">
+                                The structural model is built or refined in SAP2000/ETABS, checks are performed to
+                                Eurocodes, and the Tekla model and drawings are aligned with the design. Consultancy and
+                                second-opinion feedback are provided clearly, with deliverables: reports, models,
+                                drawings and online meetings for clarifications.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="col-lg-5" id="about">
+                    <h2 class="section-title mb-4">Silviu Ionescu, PhD</h2>
+                    <p class="lead">Independent structural engineer specialised in steel structures, seismic design and
+                        advanced FEA.</p>
+                    <ul class="list-unstyled fs-5 text-muted">
+                        <li class="mb-3  aliceblue"><i class="fas fa-check cyan me-3"></i>Eurocode steel & seismic
+                            design</li>
+                        <li class="mb-3  aliceblue"><i class="fas fa-check cyan me-3"></i>Daily use of SAP2000 • ETABS •
+                            Tekla</li>
+                        <li class="mb-3  aliceblue"><i class="fas fa-check cyan me-3"></i>Consultancy & second opinions
+                        </li>
+                        <li class="mb-3  aliceblue"><i class="fas fa-check cyan me-3"></i>Remote collaboration across
+                            Europe</li>
+                    </ul>
+                </div> -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="projects" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title text-center mb-5 fw-bold">Recent Steel Projects & Tekla Models</h2>
+            <div class="row g-4" id="portfolioGrid">
+
+                <!-- Project 1 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop"
+                            class="card-img-top" alt="Industrial steel hall under construction">
+                        <div class="p-4">
+                            <h5>Industrial Steel Hall – 1,800 t</h5>
+                            <p class="small text-muted aliceblue">Full design + Tekla package • SAP2000 analysis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop"
+                            class="card-img-top" alt="Large manufacturing plant steel frame">
+                        <div class="p-4">
+                            <h5>Steel Manufacturing Plant</h5>
+                            <p class="small text-muted aliceblue">Connection detailing • Tekla 3D model</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.pexels.com/photos/10936666/pexels-photo-10936666.jpeg?auto=compress&cs=tinyrgb&w=800"
+                            class="card-img-top" alt="Modern warehouse steel structure">
+                        <div class="p-4">
+                            <h5>Warehouse Structure – 950 t</h5>
+                            <p class="small text-muted aliceblue">GA drawings • Anchor bolt plan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop"
+                            class="card-img-top" alt="Steel bridge fabrication">
+                        <div class="p-4">
+                            <h5>Steel Bridge Components</h5>
+                            <p class="small text-muted aliceblue">Fabrication drawings • Tekla modeling</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.pexels.com/photos/7917579/pexels-photo-7917579.jpeg?auto=compress&cs=tinyrgb&w=800"
+                            class="card-img-top" alt="Roof truss system in factory">
+                        <div class="p-4">
+                            <h5>Industrial Roof Truss System</h5>
+                            <p class="small text-muted aliceblue">Detailing • CNC assembly data</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop"
+                            class="card-img-top" alt="Multi-storey steel office frame">
+                        <div class="p-4">
+                            <h5>Steel Frame Office Building</h5>
+                            <p class="small text-muted aliceblue">Erection plan • Tekla model</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.pexels.com/photos/10936666/pexels-photo-10936666.jpeg?auto=compress&cs=tinyrgb&w=800"
+                            class="card-img-top" alt="Close-up of steel beam and column connection">
+                        <div class="p-4">
+                            <h5>Beam & Column Detailing</h5>
+                            <p class="small text-muted aliceblue">Assembly & part drawings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop"
+                            class="card-img-top" alt="Steel fabrication workshop with Tekla model on screen">
+                        <div class="p-4">
+                            <h5>Fabrication Shop Model</h5>
+                            <p class="small text-muted aliceblue">Marking plans • CNC outputs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.pexels.com/photos/7917583/pexels-photo-7917583.jpeg?auto=compress&cs=tinyrgb&w=800"
+                            class="card-img-top" alt="Pre-engineered building erection">
+                        <div class="p-4">
+                            <h5>Pre-engineered Building</h5>
+                            <p class="small text-muted aliceblue">PEB detailing • Tekla deliverables</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 10 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop"
+                            class="card-img-top" alt="Steel shop drawings and BOM">
+                        <div class="Fabrication Detailing Pack</h5>
+                    <p class=" small text-muted aliceblue">BOM • Shop drawings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 11 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.pexels.com/photos/10936664/pexels-photo-10936664.jpeg?auto=compress&cs=tinyrgb&w=800"
+                            class="card-img-top" alt="Heavy warehouse steel warehouse frame">
+                        <div class="p-4">
+                            <h5>Heavy Warehouse Frame</h5>
+                            <p class="small text-muted aliceblue">3D Tekla model • Erection sequence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 12 -->
+                <div class="col-lg-4 col-md-6 portfolio-item">
+                    <div class="card-project rounded-4 overflow-hidden h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&blur=10"
+                            class="card-img-top" alt="Complex bolted steel connection close-up">
+                        <div class="p-4">
+                            <h5>Complex Steel Joint Modeling</h5>
+                            <p class="small text-muted aliceblue">Connection design • Tekla custom components</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 bg-dark">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title mb-4">About TheSteelDesigner.eu</h2>
+                    <p class="lead">TheSteelDesigner.eu is led by Silviu Ionescu, PhD Civil Eng., structural engineer
+                        specialised in steel structures and seismic design, with extensive experience in both design
+                        offices and on-site structural assessments.
+                    </p>
+                    <p class="lead">Daily work combines SAP2000, ETABS and Tekla Structures, turning advanced analysis
+                        into practical, buildable steel solutions. Alongside full design and detailing services, we also
+                        provide consultancy and independent second opinions on steel structure projects and Tekla models
+                        prepared by other teams.
+                    </p>
+                    <ul class="list-unstyled text-muted text-start small" style="font-size: 14px;">
+                        <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Eurocode-based steel design
+                            with seismic awareness
+                        </li>
+                        <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Advanced global analysis in
+                            SAP2000/ETABS for realistic structural behaviour
+                        </li>
+                        <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Integration of design office
+                            experience and real construction issues from site
+                        </li>
+                        <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Efficient combination of
+                            analytical skills and BIM/3D modelling
+                        </li>
+                        <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Consultancy and second opinions
+                            for steel designs and Tekla models
+                        </li>
+                        <li class="mb-1 aliceblue"><i class="fas fa-check cyan me-3"></i>Clear English communication and
+                            remote collaboration across Europe
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-5 grid-bg">
+        <div class="container py-5">
+
+            <h2 class="section-title text-center mb-4">Request a quote, consultancy or a quick call</h2>
+            <p class="text-center text-muted aliceblue mb-5">
+                Briefly describe what you need – steel design, SAP2000/ETABS analysis, connections, Tekla modelling,
+                consultancy on an existing project or a second opinion – and you will receive a clear, concise proposal.
+            </p>
+
+            <div class="quote-wrapper p-4 p-md-5 rounded-4">
+
+                <form class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label text-muted aliceblue">Name *</label>
+                        <input type="text" class="form-control form-control-lg" placeholder="Your name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-muted aliceblue">Company</label>
+                        <input type="text" class="form-control form-control-lg" placeholder="Company name">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-muted aliceblue">Email *</label>
+                        <input type="email" class="form-control form-control-lg" placeholder="Email address" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-muted aliceblue">Country</label>
+                        <input type="text" class="form-control form-control-lg" placeholder="Country">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label text-muted aliceblue">Service you need</label>
+                        <select class="form-select form-select-lg">
+                            <option value="">Select...</option>
+                            <option>Steel design</option>
+                            <option>SAP2000/ETABS structural analysis</option>
+                            <option>Tekla modelling</option>
+                            <option>Connections design</option>
+                            <option>Consultancy</option>
+                            <option>Second opinion</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label text-muted aliceblue">Short project description *</label>
+                        <textarea class="form-control form-control-lg" rows="6"
+                            placeholder="Describe your project..."></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="btn btn-lg w-100 fw-bold submit-btn">
+                            Send request
+                        </button>
+                    </div>
+
+                    <p class="text-muted aliceblue small mt-3 text-center">
+                        You will receive a reply within one working day.
+                    </p>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-4 text-center text-muted aliceblue small">
+        <div class="container text-center">
+
+            <h5 class="fw-bold mb-2">TheSteelDesigner.eu</h5>
+            <p class="small mb-2">
+                European steel design, SAP2000/ETABS analysis, Tekla detailing & consultancy<br>
+                led by <strong>Silviu Ionescu, PhD Civil Eng.</strong>
+            </p>
+
+            <p class="small mb-1"><strong>Email:</strong> contact@thesteeldesigner.eu</p>
+            <p class="small mb-3"><strong>Location:</strong> Romania (EU) – working remotely across Europe</p>
+
+            <p class="small mb-3">
+                <strong>Typical collaboration:</strong><br>
+                External steel specialist support: global analysis, Eurocode checks, Tekla documentation,
+                calculation consultancy, and independent second opinions before fabrication.
+            </p>
+
+            <p class="small">
+                Prefer WhatsApp or LinkedIn?<br>
+            </p>
+
+        </div>
+
+        <div class="container aliceblue">
+            © 2025 TheSteelDesigner.eu • Steel Structure Design • SAP2000/ETABS • Tekla Detailing • Consultancy
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple lazy-load for portfolio (expand as needed)
+        document.addEventListener("DOMContentLoaded", function () {
+            const items = document.querySelectorAll('.portfolio-item');
+            items.forEach((item, i) => {
+                if (i > 5) item.style.opacity = "0";
+            });
+            window.addEventListener('scroll', () => {
+                items.forEach(item => {
+                    if (item.getBoundingClientRect().top < window.innerHeight - 100) {
+                        item.style.opacity = "1";
+                        item.style.transition = "opacity 0.6s ease";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
